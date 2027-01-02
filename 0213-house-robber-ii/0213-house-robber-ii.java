@@ -1,26 +1,23 @@
 class Solution {
     public int rob(int[] nums) {
         int n = nums.length;
-
         if(n==1)return nums[0];
-
-        return Math.max(
-            robHouse(nums,0,n-2),
-            robHouse(nums,1,n-1)
-        );
-        
+        //rules
+        int felement = solve(nums,0,n-2);//0-9
+        int lelement = solve(nums,1,n-1);//1-10
+        return Math.max(felement, lelement);
     }
-    private int robHouse(int[] nums , int start, int end){
-        int pre1 = 0;
-        int pre2 = 0;
+    public int solve(int[]nums , int start,int end){
+        int prev1 = 0;
+        int prev2 = 0;
+        for(int i = start; i<=end; i++){
+            int pick = nums[i] + prev2;
+            int notpick = prev1;
+            int curr = Math.max(pick,notpick);
 
-
-        for(int i = start ; i<=end ; i++){
-            int curr = Math.max(pre1,pre2+nums[i]);
-
-            pre2 = pre1;
-            pre1 = curr;
+            prev2 = prev1;
+            prev1 = curr;
         }
-        return pre1;
+        return prev1;
     }
 }
